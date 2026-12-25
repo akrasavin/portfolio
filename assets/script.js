@@ -153,6 +153,7 @@ if (track) {
 
       quote.classList.add('is-clamped');
       more.hidden = quote.scrollHeight <= quote.clientHeight + 2;
+      quote.classList.toggle('is-clamped', !more.hidden);
     });
   }
 
