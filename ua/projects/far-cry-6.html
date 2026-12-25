@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <script>
+  (function(){
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Far Cry 6 — Андрій Красавін</title>
+  <meta name="description" content="Робота Андрія Красавіна над Far Cry 6: левел-дизайн, скриптинг місій та постановка сцен." />
+  <link rel="alternate" hreflang="en" href="https://akrasavin.github.io/portfolio/projects/far-cry-6.html">
+  <link rel="alternate" hreflang="uk" href="https://akrasavin.github.io/portfolio/ua/projects/far-cry-6.html">
+  <link rel="alternate" hreflang="x-default" href="https://akrasavin.github.io/portfolio/projects/far-cry-6.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261225-4" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-text">Андрій Красавін</span>
+      </a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="../index.html#projects">Проєкти</a>
+        <a href="../index.html#CV">Резюме</a>
+        <a href="../index.html#recommendations">Рекомендації</a>
+        <a href="../index.html#contact">Контакти</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Мова">
+      <a href="../../projects/far-cry-6.html" lang="en" hreflang="en" aria-label="English version (EN)" data-lang-link>EN</a>
+      <span lang="uk" aria-current="true">UA</span>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Змінити тему">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero Section -->
+    <section class="project-hero section" id="hero">
+      <div class="container project-shell">
+        <div class="project-header reveal">
+          <p class="project-kicker">Проєкт</p>
+          <h1 class="project-title">Far Cry 6</h1>
+          <p class="project-summary">Новий розділ фабрики анекдотів, цього разу в Ярі</p>
+        </div>
+
+        <div class="hero-split">
+          <div class="project-hero-image project-image-1 reveal delay-1 hero-slot">
+            <img src="../../assets/FarCry/FarCry6.webp" alt="Головне зображення Far Cry 6" class="case-image" />
+          </div>
+
+          <div class="project-meta-stacked reveal delay-2">
+            <div class="meta-card">
+              <span class="stat-label">Студія</span>
+              <strong>Ubisoft Toronto</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Період</span>
+              <strong>2019–2021</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Роль</span>
+              <strong>Левел-дизайнер</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Рушій / інструменти</span>
+              <strong>Рушій Dunia</strong>
+            </div>
+              <div class="meta-card">
+              <span class="stat-label">Внесок</span>
+              <strong>Левел-дизайн, скриптинг місій, налаштування бойових сцен, режисура та скриптинг екзотичних епізодів</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section 1: Radio Libertad -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Radio Libertad</h2>
+          <p class="project-kicker">Срібна місія</p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+            
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>Початковий дизайн-документ місії був унікальнішим і багатшим на можливості, але через обмежений бюджет ми зупинилися на цій доволі простій версії, де гравці мають відвідати чотири різні локації, щоб вимкнути глушилки.</p>
+              <p>Перші три етапи я зробив різними за характером: невеликий аванпост із ворогами, радянська панельна багатоповерхівка з ділянкою на подолання перешкод і класична для Far Cry вежа з «орлиним гніздом» на вершині. У багатоповерхівці я по-новому використав механіку ремонту, щоб на додачу до системного важеля була бодай якась унікальна взаємодія.</p>
+              <p>Упоравшись з усіма трьома глушилками, гравці вирушали до останньої локації, за бажання — на вінгсьюті. Там нам бракувало кульмінації, тож мені спало на думку використати блискавку, яка б’є в електростанцію та спалює все обладнання довкола неї. </p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/q9KcpXIPfo4?si=yB2kxFtF_ZzzD6xL" 
+                      title="Radio Libertad" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- 3 Screenshots (3-Column Grid) -->
+            <div class="thumbnail-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+              <a href="#" data-src="../../assets/FarCry/fc1.webp" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/fc1.webp" alt="Скриншот 1" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/FarCry/fc230.png" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/fc230.png" alt="Скриншот 2" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/FarCry/mis0230_map.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/mis0230_map.jpg" alt="Скриншот 3" class="case-image" />
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section 2: Lost and Found -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Lost and Found</h2>
+          <p class="project-kicker">Золота місія</p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>У цій місії було кілька етапів, але найскладнішими й найцікавішими в роботі були перший та останній.</p>
+              <p>Перший етап відбувався в місцевому аеропорту. Через численні обмеження рушія ми були доволі скуті в інтер’єрах і кількості ворогів. Я хотів, щоб до локації можна було підійти з будь-якого боку і щоб варіантів вистачало як для стелсу, так і для екшену. У результаті з’явився менеджер спавну, який керував кількістю ворогів залежно від зони, де перебувають гравці, щоб локація здавалася достатньо залюдненою.</p>
+              <p>На останньому етапі був екзотичний епізод: отруєний протагоніст веде машину й бачить галюцинації. Оскільки FC6 має камеру від першої особи, це виявилося непростим завданням. Я вирішив зробити галюцинації пасажирами та погратися з погодою, полем зору й іншими спецефектами для цього стану. Ми також зробили окрему версію машини спеціально для цього епізоду. Він був повністю заскриптований і став для мене найскладнішим і найціннішим досвідом на цьому проєкті.</p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/TkkPya7djc0?si=1ziMZRqZfnm_Zsy1" 
+                      title="Lost and Found" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- 3 Screenshots (3-Column Grid) -->
+            <div class="thumbnail-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+              <a href="#" data-src="../../assets/FarCry/b10_1.JPG" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/b10_1.JPG" alt="Скриншот 1" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/FarCry/b20_2.JPG" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/b20_2.JPG" alt="Скриншот 2" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/FarCry/b40_car.JPG" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/FarCry/b40_car.JPG" alt="Скриншот 3" class="case-image" />
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Андрій Красавін</p>
+      <a href="#hero">Нагору</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд медіа">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрити">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <div class="lightbox-video" id="lightbox-video"></div>
+  </div>
+
+  <script src="../../assets/script.js?v=20261225-4" defer></script>
+</body>
+</html>

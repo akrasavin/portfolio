@@ -1,4 +1,22 @@
 const root = document.documentElement;
+
+// Text that the script itself puts on the page, by the page's language
+const strings = {
+  en: {
+    lightMode: 'Switch to light mode',
+    darkMode: 'Switch to dark mode',
+    readMore: 'Read more',
+    showLess: 'Show less'
+  },
+  uk: {
+    lightMode: 'Увімкнути світлу тему',
+    darkMode: 'Увімкнути темну тему',
+    readMore: 'Читати далі',
+    showLess: 'Згорнути'
+  }
+};
+const text = strings[root.lang] || strings.en;
+
 const toggle = document.querySelector('[data-theme-toggle]');
 const year = document.getElementById('year');
 const brandLink = document.querySelector('.brand');
@@ -21,7 +39,7 @@ function renderToggle() {
 
   toggle.setAttribute(
     'aria-label',
-    `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`
+    theme === 'dark' ? text.lightMode : text.darkMode
   );
 
   toggle.innerHTML = theme === 'dark' ? '☀' : '☾';
@@ -183,6 +201,12 @@ if (
   pinActiveNav(linkedId);
 }
 
+// Switching language opens the same section in the other version
+document.querySelector('[data-lang-link]')?.addEventListener('click', e => {
+  const current = navLinks.find(link => link.hasAttribute('aria-current'));
+  e.currentTarget.hash = current ? current.hash : '';
+});
+
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach(entry => {
@@ -256,7 +280,7 @@ if (track) {
       }
 
       more.setAttribute('aria-expanded', String(quotesExpanded));
-      more.textContent = quotesExpanded ? 'Show less' : 'Read more';
+      more.textContent = quotesExpanded ? text.showLess : text.readMore;
     });
   }
 

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <script>
+  (function(){
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Інші медіа — Андрій Красавін</title>
+  <meta name="description" content="Виступ Андрія Красавіна на панелі Oculus Connect 3 про дизайн ARKTIKA.1 та шутери у VR." />
+  <link rel="alternate" hreflang="en" href="https://akrasavin.github.io/portfolio/projects/media.html">
+  <link rel="alternate" hreflang="uk" href="https://akrasavin.github.io/portfolio/ua/projects/media.html">
+  <link rel="alternate" hreflang="x-default" href="https://akrasavin.github.io/portfolio/projects/media.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261225-4" />
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html">
+<span class="brand-text">Андрій Красавін</span>
+</a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="../index.html#projects">Проєкти</a>
+        <a href="../index.html#CV">Резюме</a>
+        <a href="../index.html#recommendations">Рекомендації</a>
+        <a href="../index.html#contact">Контакти</a>
+      </nav>
+<div class="lang-switch" role="group" aria-label="Мова">
+<a href="../../projects/media.html" lang="en" hreflang="en" aria-label="English version (EN)" data-lang-link>EN</a>
+<span lang="uk" aria-current="true">UA</span>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Змінити тему">
+<span aria-hidden="true">◐</span>
+</button>
+</div>
+</header>
+<main id="main">
+
+  <!-- Hero Section -->
+  <section class="project-hero section" id="hero">
+    <div class="container project-shell">
+      <div class="project-header reveal">
+        <p class="project-kicker">Різне</p>
+        <h1 class="project-title">Інші медіа</h1>
+      </div>
+
+    <!-- Mission Section 1: Solving the First Person Shooter in VR -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Панель на Oculus Connect 3</h2>
+          <p class="project-kicker">Відео</p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+            
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>Я мав нагоду представити ідеї, що стоять за дизайном Arktika.1, та обговорити «дикий захід» шутерів на ранньому етапі VR на панелі Oculus Connect 3. </p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/wOt9b1BP_6s?si=3wn8E2_2QXFfdT8D&autoplay=0" 
+                      title="Solving the First Person Shooter in VR" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year">
+</span> Андрій Красавін</p>
+<a href="#hero">Нагору</a>
+</div>
+</footer>
+
+<script src="../../assets/script.js?v=20261225-4" defer>
+</script>
+
+<!-- Lightbox Overlay -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд медіа">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Закрити">✕</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  <div class="lightbox-video" id="lightbox-video"></div>
+</div>
+
+<!-- Lightbox Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const lightbox      = document.getElementById('lightbox');
+    const lightboxImg   = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    if (!lightbox) return;
+
+    document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
+      trigger.addEventListener('click', e => {
+        e.preventDefault();
+        const src  = trigger.getAttribute('data-src');
+        const type = trigger.getAttribute('data-type');
+        const img  = trigger.querySelector('img');
+
+        if (type === 'video') {
+          // Video mode
+          lightboxVideo.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          lightboxVideo.classList.add('is-active');
+          lightbox.classList.add('video-mode');
+          lightboxImg.src = '';
+        } else {
+          // Image mode
+          lightboxImg.src = src;
+          if (img) lightboxImg.alt = img.alt;
+          lightboxVideo.classList.remove('is-active');
+          lightbox.classList.remove('video-mode');
+          lightboxVideo.innerHTML = '';
+        }
+
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open', 'video-mode');
+      lightboxVideo.classList.remove('is-active');
+      lightboxVideo.innerHTML = ''; // Stops video playback immediately
+      setTimeout(() => { lightboxImg.src = ''; }, 200);
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    
+    lightbox.addEventListener('click', e => { 
+      if (e.target === lightbox) closeLightbox(); 
+    });
+    
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+    });
+  });
+</script>
+
+</body>
+</html>
