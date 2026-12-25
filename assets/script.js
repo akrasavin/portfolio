@@ -148,13 +148,33 @@ if (track) {
 
   // Show "Read more" only on quotes that are too long for a small card
   function updateQuotes() {
+    const reference = track.querySelector('[data-height-reference]');
+    // The full text height, even while the quote is shortened
+    const maxHeight = reference ? reference.scrollHeight : Infinity;
+    track.style.setProperty('--expanded-height', `${maxHeight}px`);
+
     track.querySelectorAll('.recommendation').forEach(card => {
       const quote = card.querySelector('.recommendation-quote');
       const more = card.querySelector('.recommendation-more');
 
+      quote.classList.remove('is-scrollable');
       quote.classList.add('is-clamped');
-      more.hidden = quote.scrollHeight <= quote.clientHeight + 2;
+      // Measure while shortened, because expanded cards stretch short quotes
+      const fullHeight = quote.scrollHeight;
+      more.hidden = fullHeight <= quote.clientHeight + 2;
       quote.classList.toggle('is-clamped', !more.hidden && !quotesExpanded);
+
+      // Expanded quotes taller than the reference scroll inside their card
+      const scrollable = quotesExpanded && fullHeight > maxHeight + 2;
+      quote.classList.toggle('is-scrollable', scrollable);
+      if (scrollable) {
+        quote.tabIndex = 0;
+      } else {
+        quote.removeAttribute('tabindex');
+        quote.scrollTop = 0;
+        quote.classList.remove('is-at-end');
+      }
+
       more.setAttribute('aria-expanded', String(quotesExpanded));
       more.textContent = quotesExpanded ? 'Show less' : 'Read more';
     });
@@ -177,6 +197,17 @@ if (track) {
       });
     }
   });
+
+  // Scroll events don't bubble, so catch the quotes' own scrolling on the way down
+  track.addEventListener('scroll', e => {
+    const quote = e.target;
+    if (!quote.classList.contains('recommendation-quote')) return;
+
+    quote.classList.toggle(
+      'is-at-end',
+      quote.scrollTop + quote.clientHeight >= quote.scrollHeight - 2
+    );
+  }, { capture: true, passive: true });
 
   prev.addEventListener('click', () => moveCarousel(-1));
   next.addEventListener('click', () => moveCarousel(1));
