@@ -1069,6 +1069,12 @@ Footer
     transition-duration: 0.01ms !important;
   }
 
+  /* script.js measures quotes right after resizing them, so even the instant
+     transition above is too late */
+  .recommendation-quote {
+    transition: none !important;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;

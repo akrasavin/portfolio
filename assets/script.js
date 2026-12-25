@@ -303,8 +303,7 @@ if (track) {
     // Nothing to travel to, so the pin counts from here
     pinActiveNav('recommendations');
     clearTimeout(pinTimer);
-    // The page may have just become too short for the current scroll position
-    pinnedY = Math.min(window.scrollY, root.scrollHeight - window.innerHeight);
+    pinnedY = window.scrollY;
   });
 
   // Scroll events don't bubble, so catch the quotes' own scrolling on the way down
