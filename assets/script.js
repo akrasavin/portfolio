@@ -60,7 +60,56 @@ function setActiveNav(id) {
   });
 }
 
+// A section chosen by a click stays highlighted until the page is scrolled away
+// from where the click took it. Position alone can't tell the last sections
+// apart, because on tall screens they are all visible at the bottom of the page.
+let pinnedId = null;
+let pinnedY = null;
+let pinTimer = 0;
+
+function hasReachedPin() {
+  const atBottom =
+    window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+  const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const top = document.getElementById(pinnedId).getBoundingClientRect().top;
+
+  return Math.abs(top - offset) <= 2 || (atBottom && top >= offset);
+}
+
+// Runs once scrolling pauses. A pause before the section is reached may just be
+// a slow browser, so that takes longer to count as the end of the scroll.
+function settlePin() {
+  clearTimeout(pinTimer);
+  pinTimer = setTimeout(() => {
+    pinnedY = window.scrollY;
+  }, hasReachedPin() && document.readyState === 'complete' ? 150 : 1000);
+}
+
+function pinActiveNav(id) {
+  pinnedId = id;
+  pinnedY = null;
+  setActiveNav(id);
+  settlePin();
+}
+
+function unpinActiveNav() {
+  clearTimeout(pinTimer);
+  pinnedId = null;
+  pinnedY = null;
+}
+
 function updateActiveNav() {
+  if (pinnedId) {
+    // Still travelling to the clicked section
+    if (pinnedY === null) {
+      settlePin();
+      return;
+    }
+
+    if (Math.abs(window.scrollY - pinnedY) <= 2) return;
+    unpinActiveNav();
+  }
+
   const topThreshold = 80;
   const reachedTop = window.scrollY <= topThreshold;
 
@@ -97,11 +146,42 @@ function updateActiveNav() {
   }
 }
 
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+  const id = link.getAttribute('href').slice(1);
+  if (sections.some(section => section.id === id)) {
+    pinActiveNav(id);
+  } else {
+    unpinActiveNav();
+  }
+});
+
+// Scrolling by hand on the way to a clicked section cancels the pin
+['wheel', 'touchmove'].forEach(type => {
+  window.addEventListener(type, () => {
+    if (pinnedId && pinnedY === null) unpinActiveNav();
+  }, { passive: true });
+});
+
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 window.addEventListener('resize', updateActiveNav);
 window.addEventListener('load', updateActiveNav);
 
 updateActiveNav();
+
+// Opened with a link to a section, such as from a project page. A reload keeps
+// the old scroll position instead, so it doesn't count.
+const linkedId = window.location.hash.slice(1);
+const navigation = performance.getEntriesByType('navigation')[0];
+
+if (
+  sections.some(section => section.id === linkedId) &&
+  (!navigation || navigation.type === 'navigate')
+) {
+  pinActiveNav(linkedId);
+}
 
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
@@ -188,7 +268,6 @@ if (track) {
     const top = more.getBoundingClientRect().top;
     quotesExpanded = !quotesExpanded;
     updateQuotes();
-
     // Collapsing shortens the page, so keep the clicked button in place
     if (!quotesExpanded) {
       window.scrollBy({
@@ -196,6 +275,11 @@ if (track) {
         behavior: 'instant'
       });
     }
+
+    // Nothing to travel to, so the pin counts from here
+    pinActiveNav('recommendations');
+    clearTimeout(pinTimer);
+    pinnedY = window.scrollY;
   });
 
   // Scroll events don't bubble, so catch the quotes' own scrolling on the way down
