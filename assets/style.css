@@ -451,6 +451,115 @@ Header
   justify-content: flex-end;
 }
 
+.recommendations-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-controls[hidden],
+.recommendation-more[hidden] {
+  display: none;
+}
+
+.carousel-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.carousel-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.recommendations-track {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 1px 1px 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.recommendation {
+  flex: 0 0 min(340px, 86%);
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  padding: 20px;
+  scroll-snap-align: start;
+}
+
+.recommendation-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recommendation-author:hover .recommendation-name {
+  text-decoration: underline;
+}
+
+.recommendation-photo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.recommendation-name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.recommendation-quote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.recommendation-quote p + p {
+  margin-top: 10px;
+}
+
+/* Clamped by height, not lines, so quotes with several paragraphs work too */
+.recommendation-quote.is-clamped {
+  max-height: calc(1.6em * 7);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.4em), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2.4em), transparent);
+}
+
+.recommendation-more {
+  justify-self: start;
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .contact-panel-box {
   padding: 28px;
 }
@@ -945,6 +1054,7 @@ Footer
 
   .main-nav {
     gap: 10px;
+    justify-content: safe center;
     overflow-x: auto;
   }
 
