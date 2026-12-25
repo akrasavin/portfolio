@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <script>
+  (function(){
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Exodus — Андрій Красавін</title>
+  <meta name="description" content="Робота Андрія Красавіна над Metro Exodus: головне меню, Ямантау, Новосибірськ та «Два полковники»." />
+  <link rel="alternate" hreflang="en" href="https://akrasavin.github.io/portfolio/projects/metro-exodus.html">
+  <link rel="alternate" hreflang="uk" href="https://akrasavin.github.io/portfolio/ua/projects/metro-exodus.html">
+  <link rel="alternate" hreflang="x-default" href="https://akrasavin.github.io/portfolio/projects/metro-exodus.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261225-4" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-text">Андрій Красавін</span>
+      </a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="../index.html#projects">Проєкти</a>
+        <a href="../index.html#CV">Резюме</a>
+        <a href="../index.html#recommendations">Рекомендації</a>
+        <a href="../index.html#contact">Контакти</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Мова">
+      <a href="../../projects/metro-exodus.html" lang="en" hreflang="en" aria-label="English version (EN)" data-lang-link>EN</a>
+      <span lang="uk" aria-current="true">UA</span>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Змінити тему">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero Section -->
+    <section class="project-hero section" id="hero">
+      <div class="container project-shell">
+        <div class="project-header reveal">
+          <p class="project-kicker">Проєкт</p>
+          <h1 class="project-title">Metro Exodus</h1>
+          <p class="project-summary">Третя частина серії Metro, що виводить гравців за межі зруйнованої Москви</p>
+        </div>
+
+        <div class="hero-split">
+          <div class="project-hero-image project-image-1 reveal delay-1 hero-slot">
+            <img src="../../assets/Metro/metro_project.jpg" alt="Головне зображення Metro Exodus" class="case-image" />
+          </div>
+
+          <div class="project-meta-stacked reveal delay-2">
+            <div class="meta-card">
+              <span class="stat-label">Студія</span>
+              <strong>4A Games Ltd</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Період</span>
+              <strong>2018–2019</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Роль</span>
+              <strong>Старший гейм-/левел-дизайнер</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Рушій</span>
+              <strong>4A Engine</strong>
+            </div>
+            <div class="meta-card">
+              <span class="stat-label">Внесок</span>
+              <strong>Левел-дизайн ключових локацій, дизайн бойових сцен для унікальних архетипів, арт оточення, візуальний скриптинг сюжетних елементів, логіка та арт головного меню</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview + Screenshots -->
+    <section class="section">
+      <div class="container project-section">
+        
+        <!-- Bordered Box Opens Here -->
+        <div class="project-copy reveal">
+          
+          <h2>Головне меню</h2>
+          <div style="height: 1px; background: var(--line); margin: 12px 0;"></div>
+          <p>Усе почалося із запиту на меню в окремому оточенні, як у попередніх іграх Metro. Спершу була концепція купе потяга, але я хотів передати тему подорожі й у меню, тож зробив прототип купе в різних оточеннях і представив його креативним лідам. Вони його затвердили, і він виріс у чотири пори року, які змінюють оточення меню впродовж гри. Я також додав багато динамічних елементів, що змінюються разом з оточенням: вони показують речі, знайдені під час подорожі, та стан здоров’я Анни.</p>
+          <p>Технічно це було купе з прикріпленою камерою, яке телепортувалося в потрібне оточення залежно від поточного збереження. Усі сцени я створив на одному рівні як кімнати з відповідними фонами.</p>
+
+          <!-- Divider line -->
+          <div style="height: 1px; background: var(--line); margin: 24px 0;"></div>
+
+          <!-- Changing to standard 2-col grid for the 2x2 bottom layout -->
+          <div class="thumbnail-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            
+            <!-- Image 1: Forced to span full width (both columns) -->
+            <a href="#" data-src="../../assets/Metro/Menu/menu_base.png" class="thumbnail-link lightbox-trigger" style="grid-column: 1 / -1;">
+              <div class="project-hero-image" style="aspect-ratio: 21 / 9;">
+                <img src="../../assets/Metro/Menu/menu_base.png" alt="Metro Exodus, скриншот 1" class="case-image" />
+              </div>
+            </a>
+
+            <!-- Images 2-5: Normal 2x2 grid -->
+            <a href="#" data-src="../../assets/Metro/Menu/menu_spring.png" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/Menu/menu_spring.png" alt="Metro Exodus, скриншот 2" class="case-image" />
+              </div>
+            </a>
+
+            <a href="#" data-src="../../assets/Metro/Menu/menu_summer.png" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/Menu/menu_summer.png" alt="Metro Exodus, скриншот 3" class="case-image" />
+              </div>
+            </a>
+
+            <a href="#" data-src="../../assets/Metro/Menu/menu_autumn.png" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/Menu/menu_autumn.png" alt="Metro Exodus, скриншот 4" class="case-image" />
+              </div>
+            </a>
+
+            <a href="#" data-src="../../assets/Metro/Menu/menu_winter.png" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/Menu/menu_winter.png" alt="Metro Exodus, скриншот 5" class="case-image" />
+              </div>
+            </a>
+
+          </div>
+          
+        </div>
+        <!-- Bordered Box Closes Here -->
+
+      </div>
+    </section>
+
+    <!-- Section: Yamantau -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Ямантау</h2>
+          <p class="project-kicker"></p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>Цей рівень суттєво відрізнявся від решти гри з її відкритим світом. В Ямантау з’являються канібали — унікальний архетип ворогів, і рівень потребував класичнішого підходу з динамікою «прострілюй собі шлях і рятуй принцесу».</p>
+              <p>Я відповідав за повний цикл виробництва рівня, показаного на відео: від блокауту й налаштування бойових сцен до арту оточення, скриптингу всіх подій рівня, унікальних механік та битви з босом.</p>
+              <p>За сюжетом канібали — це колишні в’язні впереміш із представниками російської влади, тож я вирішив створити атмосферу суворої ієрархії та постійного страху, що живить їхнє божевілля. На рівні багато пасхалок із тієї культури, які підтримують цю атмосферу.</p>
+              <p>Я дуже хотів, щоб їхня поведінка була цікавою, і водночас вона мала бути «дешевою» у виробництві. Я переграв у багато ігор, щоб упіймати настрій хаотичнішого, дикунського бою, але найбільшим референсом стала оригінальна Rage від id Software. Вороги там відштовхувалися від стін і активно використовували геометрію рівня в русі, приховуючи, що мета в них лише одна — дістатися гравця та вдарити зброєю ближнього бою. Ми записали кілька анімацій і зробили прототип у новій локації, що з’єднувала бараки та кухню, — у морозильнику, де зберігали тіла жертв.</p>
+              <p>Коли початковий грейбокс та ітерацію геймплею затвердили, я почав створювати атмосферу локації та наповнювати її деталями. На кухні гравці можуть знайти частини тіл і домашнє начиння, вкрадене з караванів. Морозильник отримав окрему холодну гаму та частинки холодної пари, що трохи затуляють огляд. У збройовій заховані колекційні предмети й уся зброя, якою користувалися канібали. Бараки були поділені так, щоб розкрити історію походження канібалів: вони були в’язнями. Я багато читав про радянські в’язниці та їхні звичаї й намагався відтворити це на рівні. Тож він поділений на окремі кімнати згідно з ієрархією: «бос» мав власні розкоші, а найнижчі посіпаки спали на підлозі ближче до туалету тощо.</p>
+              <p>Структура рівня, поділеного на частини, та інструменти оптимізації рушія дали мені змогу створити це надзвичайно деталізоване оточення з безліччю відсилок і пасхалок.</p>
+              <p>Крім цього, я зробив битву з босом — ще одним унікальним архетипом, важким кулеметником. Я вирішив створити унікальну механіку, з якою гравець знайомиться раніше на рівні: постріл по трубах випускає струмінь пари під тиском, що вбиває звичайних ворогів і завдає критичної шкоди босу.</p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/5dkfS4bWzcs?si=IhrJou7pX1wLRz_r" 
+                      title="Ямантау, Metro Exodus" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- 3 Screenshots (3-Column Grid) -->
+            <div class="thumbnail-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+              <a href="#" data-src="../../assets/Metro/yamantau/y_photo.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/yamantau/y_photo.jpg" alt="Скриншот 1" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/yamantau/y1.png" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/yamantau/y1.png" alt="Скриншот 2" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/yamantau/y2.png" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/yamantau/y2.png" alt="Скриншот 3" class="case-image" />
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Novosibirsk -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Новосибірськ</h2>
+          <p class="project-kicker"></p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>Новосибірськ — найбільший лінійний рівень у грі. Усередині команди його поділили на три частини, над якими працювали Bohdan Gontar, Oleksii Panchenko та я. Для моєї частини вже був готовий блокаут, а моїм завданням було наповнити її артом, створити потрібну атмосферу заскриптованими подіями й деталями оточення та підвести гравців до фіналу гри. </p>
+              <p>Попередні частини рівня були насичені сюжетом і боями, а фінальна більше про емоції — страх втрати та виживання. Головним елементом страху втрати я вирішив зробити Анну, дружину Артема, адже перед цим вона смертельно захворіла, і ми прийшли до Новосибірська по ліки. Я часто показував її як галюцинацію від радіаційного опромінення й намагався нагадувати гравцям, якою є наша кінцева мета тут і як вона змінювалася впродовж гри та раптом стала особистішою.</p>
+              <p>Новосибірськ унікальний для Metro завдяки власному настрою — незайманому апокаліпсису. За сюжетом на Москву впали ядерні бомби, а на Новосибірськ — «брудна» бомба, тож місто лишилося майже без руйнувань. Я вивчав Фукусіму та Чорнобиль, щоб створити цю особливу атмосферу покинутого міста, і намагався зберегти її впродовж усієї подорожі гравця.</p>
+              <p>Єдині сутички в цій частині рівня, окрім постійної боротьби з часом і радіацією, — це повернення Бібліотекарів із Metro 2033. Мені потрібно було дати гравцям простір і пояснити головне правило — зберігати тишу — без жодної підказки, репліки чи записки.</p>
+              <p>Кожна частинка моєї роботи вибудовувала те наростання перед фіналом, якого ми потребували, і я вдячний, що став частиною цієї історії.</p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/FPs3v_en1KY?si=hqMJ2EpI4o3JVnDB" 
+                      title="Новосибірськ, Metro Exodus" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- 3 Screenshots (3-Column Grid) -->
+            <div class="thumbnail-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+              <a href="#" data-src="../../assets/Metro/Novosib/nov_1.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/Novosib/nov_1.jpg" alt="Скриншот 1" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/Novosib/nov_2.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/Novosib/nov_2.jpg" alt="Скриншот 2" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/Novosib/nov_3.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/Novosib/nov_3.jpg" alt="Скриншот 3" class="case-image" />
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Two Colonels -->
+    <section class="section">
+      <div class="container project-section">
+        <div class="project-copy reveal">
+
+          <!-- Header & Kicker -->
+          <h2>Два полковники</h2>
+          <p class="project-kicker"></p>
+          
+          <!-- Divider -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0 24px 0;"></div>
+
+          <!-- Content Stack -->
+          <div style="display: grid; gap: 24px;">
+
+            <!-- Text -->
+            <div style="display: grid; gap: 12px;">
+              <p>Щойно закінчивши роботу над патчами для гри, ми почали розробку першого DLC, яке продовжило історію Новосибірська та розповіло про події до прибуття туди Артема й Міллера. Ми вводили абсолютно нового персонажа — полковника Хлєбнікова.</p>
+              <p>Коли початкова концепція була готова на папері, а структура визначена, ми, як завжди, поділили локації між дизайнерами. Я обрав початок історії, де ми знайомимося з новим персонажем і новою зброєю — вогнеметом.</p>
+              <p>Я хотів, щоб вогнемет відчувався важкою та смертоносною зброєю, яка обмежує рухливість персонажа, але водночас впливає на оточення. Я зробив гравця значно повільнішим і менш спритним, а всі двері на рівні відчиняються або поштовхом тіла, або ударом ноги.</p>
+              <p>Метою гравців було очистити каналізацію від слизу, і ми зробили спеціальні об’єкти, що реагували на вогнемет, тож гравцям доводилося постійно пропалювати собі шлях. Це ускладнило освітлення рівня через палаюче оточення, а надто коли після нього лишалася чорна вигоріла маса. Але випадково я виявив, що можу розвісити на стінах смолоскипи і вони реагуватимуть на вогнемет та спалахуватимуть. Це був класний приклад того, як навіть несистемні механіки можуть працювати разом. Після цього я розставив їх по рівню й трохи схитрував: збільшив їхній тригер порівняно зі звичайним смолоскипом, щоб полум’я запалювало їх майже гарантовано.</p>
+              <p>Ще однією важливою частиною рівня були черви, вдосконалені порівняно з основною грою. Над ними ми тісно працювали разом з AI-дизайнером (Mikhail Stupnikov), щоб створити «дешевого», але крутого ворога, який тероризуватиме гравців упродовж цих 20 хвилин гри.</p>
+            </div>
+
+            <!-- Video -->
+            <div class="project-hero-image video-embed" style="aspect-ratio: 16 / 9; min-height: auto; padding: 0;">
+              <iframe src="https://www.youtube-nocookie.com/embed/pD7gapaoeIM?si=zVfyY1YX-8XT7fem" 
+                      title="Два полковники, Metro Exodus" 
+                      loading="lazy" 
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- 3 Screenshots (3-Column Grid) -->
+            <div class="thumbnail-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+              <a href="#" data-src="../../assets/Metro/TwoColonels/tc1.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/TwoColonels/tc1.jpg" alt="Скриншот 1" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/TwoColonels/tc2.png" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/TwoColonels/tc2.png" alt="Скриншот 2" class="case-image" />
+                </div>
+              </a>
+              <a href="#" data-src="../../assets/Metro/TwoColonels/tc3.jpg" class="thumbnail-link lightbox-trigger">
+                <div class="project-hero-image" style="aspect-ratio: 16 / 9; padding: 0;">
+                  <img src="../../assets/Metro/TwoColonels/tc3.jpg" alt="Скриншот 3" class="case-image" />
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketing Screenshots -->
+    <section class="section">
+      <div class="container project-section">
+        
+        <!-- Bordered Box Opens Here -->
+        <div class="project-copy reveal">
+          
+          <h2>Маркетингові скриншоти</h2>
+
+          <!-- Divider line -->
+          <div style="height: 1px; background: var(--line); margin: 12px 0;"></div>
+
+          <p>Зроблено в рушії для Gamescom і пресскітів.</p>
+
+          <!-- The Gallery is now INSIDE project-copy -->
+          <div class="thumbnail-grid">
+            
+            <a href="#" data-src="../../assets/Metro/gamescom_wall1.jpg" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/gamescom_wall1.jpg" alt="Metro Exodus, скриншот 1" class="case-image" />
+              </div>
+            </a>
+
+            <a href="#" data-src="../../assets/Metro/gamescom_2.png" class="thumbnail-link lightbox-trigger">
+              <div class="project-hero-image">
+                <img src="../../assets/Metro/gamescom_2.png" alt="Metro Exodus, скриншот 2" class="case-image" />
+              </div>
+            </a>
+
+          </div>
+          
+        </div>
+        <!-- Bordered Box Closes Here -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Андрій Красавін</p>
+      <a href="#hero">Нагору</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд медіа">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрити">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <div class="lightbox-video" id="lightbox-video"></div>
+  </div>
+
+  <script src="../../assets/script.js?v=20261225-4" defer></script>
+
+</body>
+</html>

@@ -235,6 +235,33 @@ Header
   flex-shrink: 0;
 }
 
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.lang-switch > * {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  color: var(--muted);
+}
+
+.lang-switch > [aria-current="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+}
+
 /* =========================
    Shared cards / buttons
 ========================= */
@@ -481,6 +508,16 @@ Header
 .carousel-button:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+.recommendations-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.recommendations-note a {
+  text-decoration: underline;
 }
 
 .recommendations-track {
@@ -992,6 +1029,14 @@ Footer
   }
 }
 
+/* The Ukrainian headline is longer and would run into the photo */
+@media (max-width: 1180px) {
+  .elastic-headline:lang(uk) {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     width: min(calc(100% - 1rem), var(--w));
@@ -1080,6 +1125,15 @@ Footer
   .theme-toggle {
     width: 40px;
     height: 36px;
+  }
+
+  .lang-switch {
+    height: 36px;
+  }
+
+  /* No room for both on a phone, so show only the language to switch to */
+  .lang-switch > [aria-current="true"] {
+    display: none;
   }
 
   h1 {
@@ -1282,6 +1336,23 @@ Footer
 ========================= */
 
 @media (max-width: 480px) {
+  /* The menu gets its own row, so all of its links fit */
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .brand {
+    width: auto;
+    margin-right: auto;
+  }
+
+  .main-nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
   .cv-box {
     padding: 10px;
   }

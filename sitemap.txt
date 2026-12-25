@@ -1,5 +1,10 @@
 https://akrasavin.github.io/portfolio/
-https://akrasavin.github.io/portfolio/projects/far-cry.html
+https://akrasavin.github.io/portfolio/projects/far-cry-6.html
 https://akrasavin.github.io/portfolio/projects/metro-exodus.html
 https://akrasavin.github.io/portfolio/projects/arktika.html
 https://akrasavin.github.io/portfolio/projects/media.html
+https://akrasavin.github.io/portfolio/ua/
+https://akrasavin.github.io/portfolio/ua/projects/far-cry-6.html
+https://akrasavin.github.io/portfolio/ua/projects/metro-exodus.html
+https://akrasavin.github.io/portfolio/ua/projects/arktika.html
+https://akrasavin.github.io/portfolio/ua/projects/media.html
