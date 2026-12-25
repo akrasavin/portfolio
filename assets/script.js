@@ -144,30 +144,38 @@ if (track) {
     });
   }
 
+  let quotesExpanded = false;
+
   // Show "Read more" only on quotes that are too long for a small card
   function updateQuotes() {
     track.querySelectorAll('.recommendation').forEach(card => {
       const quote = card.querySelector('.recommendation-quote');
       const more = card.querySelector('.recommendation-more');
-      if (more.getAttribute('aria-expanded') === 'true') return;
 
       quote.classList.add('is-clamped');
       more.hidden = quote.scrollHeight <= quote.clientHeight + 2;
-      quote.classList.toggle('is-clamped', !more.hidden);
+      quote.classList.toggle('is-clamped', !more.hidden && !quotesExpanded);
+      more.setAttribute('aria-expanded', String(quotesExpanded));
+      more.textContent = quotesExpanded ? 'Show less' : 'Read more';
     });
   }
 
+  // One click expands or collapses every quote
   track.addEventListener('click', e => {
     const more = e.target.closest('.recommendation-more');
     if (!more) return;
 
-    const expanded = more.getAttribute('aria-expanded') !== 'true';
-    more.setAttribute('aria-expanded', String(expanded));
-    more.textContent = expanded ? 'Show less' : 'Read more';
-    more
-      .closest('.recommendation')
-      .querySelector('.recommendation-quote')
-      .classList.toggle('is-clamped', !expanded);
+    const top = more.getBoundingClientRect().top;
+    quotesExpanded = !quotesExpanded;
+    updateQuotes();
+
+    // Collapsing shortens the page, so keep the clicked button in place
+    if (!quotesExpanded) {
+      window.scrollBy({
+        top: more.getBoundingClientRect().top - top,
+        behavior: 'instant'
+      });
+    }
   });
 
   prev.addEventListener('click', () => moveCarousel(-1));
