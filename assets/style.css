@@ -1008,7 +1008,6 @@ Footer
 ========================= */
 
 @media (max-width: 980px) {
-  .hero-grid,
   .split-layout,
   .footer-inner,
   .project-meta-grid,
@@ -1025,7 +1024,18 @@ Footer
   }
 
   .elastic-headline {
+    max-width: none;
     white-space: normal;
+  }
+
+  .hero-grid {
+    align-items: start;
+  }
+
+  /* Leaves room for the text, so the photo stays beside it on tablets and
+     unfolded phones */
+  .profile-photo {
+    width: 32vw;
   }
 }
 
@@ -1356,7 +1366,8 @@ Footer
   .main-nav {
     order: 1;
     flex-basis: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 16px;
   }
 
   .cv-box {
