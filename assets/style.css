@@ -451,6 +451,40 @@ Header
   justify-content: flex-end;
 }
 
+.recommendations-list {
+  display: grid;
+  gap: 16px;
+}
+
+.recommendation {
+  margin: 0;
+  padding: 28px;
+}
+
+.recommendation-quote {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.recommendation-author {
+  display: grid;
+  gap: 2px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.recommendation-name {
+  font-weight: 600;
+}
+
+.recommendation-role {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 .contact-panel-box {
   padding: 28px;
 }
@@ -945,6 +979,7 @@ Footer
 
   .main-nav {
     gap: 10px;
+    justify-content: safe center;
     overflow-x: auto;
   }
 
@@ -1050,6 +1085,7 @@ Footer
   .project-copy,
   .content-card,
   .cv-box,
+  .recommendation,
   .contact-panel-box,
   .meta-card {
     padding: 16px;
