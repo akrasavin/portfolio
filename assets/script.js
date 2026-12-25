@@ -117,6 +117,72 @@ const revealObserver = new IntersectionObserver(
 
 reveals.forEach(node => revealObserver.observe(node));
 
+const track = document.querySelector('.recommendations-track');
+
+if (track) {
+  const controls = document.querySelector('.carousel-controls');
+  const prev = document.querySelector('[data-carousel-prev]');
+  const next = document.querySelector('[data-carousel-next]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateCarousel() {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    controls.hidden = maxScroll <= 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= maxScroll - 2;
+  }
+
+  // Move by as many whole cards as fit in view
+  function moveCarousel(direction) {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = track.firstElementChild.offsetWidth + gap;
+    const count = Math.max(1, Math.floor((track.clientWidth + gap) / step));
+
+    track.scrollBy({
+      left: direction * count * step,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  // Show "Read more" only on quotes that are too long for a small card
+  function updateQuotes() {
+    track.querySelectorAll('.recommendation').forEach(card => {
+      const quote = card.querySelector('.recommendation-quote');
+      const more = card.querySelector('.recommendation-more');
+      if (more.getAttribute('aria-expanded') === 'true') return;
+
+      quote.classList.add('is-clamped');
+      more.hidden = quote.scrollHeight <= quote.clientHeight + 2;
+    });
+  }
+
+  track.addEventListener('click', e => {
+    const more = e.target.closest('.recommendation-more');
+    if (!more) return;
+
+    const expanded = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? 'Show less' : 'Read more';
+    more
+      .closest('.recommendation')
+      .querySelector('.recommendation-quote')
+      .classList.toggle('is-clamped', !expanded);
+  });
+
+  prev.addEventListener('click', () => moveCarousel(-1));
+  next.addEventListener('click', () => moveCarousel(1));
+  track.addEventListener('scroll', updateCarousel, { passive: true });
+
+  function refreshRecommendations() {
+    updateQuotes();
+    updateCarousel();
+  }
+
+  window.addEventListener('resize', refreshRecommendations);
+  window.addEventListener('load', refreshRecommendations);
+  refreshRecommendations();
+}
+
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.getElementById('lightbox-close');
